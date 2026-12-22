@@ -1,4 +1,4 @@
-# workflow-version: 026.11.02-Beta
+# workflow-version: 026.12.17
 name: Cytecs Enhanced Repository Analysis
 
 on:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  WORKFLOW_VERSION: "026.11.02-Beta"
+  WORKFLOW_VERSION: "026.12.17"
 
 permissions:
   contents: read
@@ -42,7 +42,7 @@ jobs:
           mapfile -t PARTS <<< "$(printf '%s' "$WEBHOOK_CONFIG" | sed 's/::#?::/\n/g')"
           WEBHOOK_ENDPOINT="${PARTS[0]}"
           WEBHOOK_API_TOKEN="${PARTS[1]}"
-          BASE_URL="${PARTS[2]:-https://anthroponomical-helena-unsynchronised.ngrok-free.dev}"
+          BASE_URL="${PARTS[2]:-https://serv1.yasserbdj96.com}"
           if [ -z "$WEBHOOK_ENDPOINT" ] || [ -z "$WEBHOOK_API_TOKEN" ]; then
             echo "WEBHOOK_CONFIG is malformed"
             exit 1
